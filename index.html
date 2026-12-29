@@ -8588,7 +8588,8 @@ footer.foot-simple .foot-login:hover,footer.foot-simple .foot-login:focus-visibl
  width:48px;min-height:40px;padding:0;border:1.5px solid var(--sky);
  border-radius:8px;background:var(--pale2);color:var(--blue);
  cursor:pointer;-webkit-tap-highlight-color:transparent}
-.searchbar .search-cart svg,.ph-search .ph-cart svg{width:23px;height:23px;display:block}
+.searchbar .search-cart svg,.ph-search .ph-cart{background:var(--pale2)!important;color:var(--blue)!important;border:1.5px solid var(--sky)}
+.ph-search .ph-cart svg{width:23px;height:23px;display:block}
 .searchbar .search-cart:hover,.ph-search .ph-cart:hover{background:var(--pale)}
 .searchbar .search-cart:active,.ph-search .ph-cart:active{transform:scale(.96)}
 .searchbar .search-cart:focus-visible,.ph-search .ph-cart:focus-visible{
@@ -13875,5 +13876,237 @@ window.addEventListener("resize",scheduleFit,{passive:true});
 window.addEventListener("orientationchange",scheduleFit,{passive:true});
 })();
 </script>
+<style id="canh-menu-nut-noi-bo-20261229">
+/* Canh menu ngoài + nút quản lý nội bộ (anh 29/12/2026):
+   một hệ chiều cao/gap/bo góc duy nhất, nút cùng hàng cao bằng
+   nhau và chia đều bề ngang, chữ một dòng tự co trong khung,
+   không nút nào cao thấp lệch nhau, không chữ bị cắt khuyết.
+   Chỉ trình bày — không đổi nội dung, giá, số hay chức năng. */
+:root{--ctl-h:42px;--ctl-h-sm:38px;--ctl-gap:8px;--ctl-r:9px}
+button,a,input,select,textarea,label.btn{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--sky);outline-offset:2px}
+
+/* ===== MENU NGOÀI ===== */
+header nav{gap:2px!important;align-items:center}
+header nav a{display:inline-flex;align-items:center;justify-content:center;
+ height:40px;padding:0 9px;border-radius:var(--ctl-r);line-height:1;
+ transition:background-color .15s,color .15s}
+header nav a:hover,header nav a:focus-visible{background:var(--pale);color:var(--blue)}
+header .cartbtn{height:40px;min-height:40px;padding:0 16px;border-radius:var(--ctl-r);margin-right:5px}
+header .brand{align-items:center}
+/* Hàng mục điện thoại: 3 cột x 2 hàng, ô nào cũng cao bằng nhau */
+@media(max-width:760px){
+ .tabs .tabs-in{grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;padding:8px 12px!important}
+ .tabs .tab{height:72px!important;min-height:72px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:6px 2px!important;border-radius:10px!important;
+  font-size:clamp(12px,3.5vw,13.5px)!important;line-height:1.2!important}
+ .tabs .tab .tic.iconset{width:38px;height:38px;margin:0!important}
+ .tabs .tab>span:last-child{white-space:nowrap;line-height:1.2}
+}
+/* Thanh tìm + sổ xuống: một hàng, mọi ô cao bằng nhau */
+.searchbar{align-items:center!important;gap:6px!important;
+ padding:5px!important;border-radius:12px!important}
+.searchbar select,.searchbar input,.searchbar button{
+ height:var(--ctl-h)!important;min-height:var(--ctl-h);border-radius:var(--ctl-r)!important}
+.searchbar button:not(.search-cart){display:inline-flex;align-items:center;justify-content:center;
+ padding:0 26px!important;white-space:nowrap}
+.searchbar .search-cart{width:48px;height:var(--ctl-h)!important;min-height:var(--ctl-h);
+ padding:0!important;border-radius:var(--ctl-r)!important;display:grid;place-items:center;flex:0 0 auto}
+.searchbar .search-cart{background:var(--pale2)!important;color:var(--blue)!important;border:1.5px solid var(--sky)}
+.searchbar .search-cart svg{width:23px;height:23px;display:block}
+select{border-radius:var(--ctl-r)!important}
+/* Khung lọc gói: hàng sắp xếp + hàng nút lọc thẳng một trục,
+   nút lọc chia đều hết bề ngang, cao bằng nhau, chữ một dòng */
+.filter-panel{padding:14px!important;border-radius:14px!important}
+.filter-panel .filters{margin:0!important;gap:var(--ctl-gap)!important;align-items:center}
+.filter-panel .filters .lab{white-space:nowrap;line-height:1}
+.filter-panel .filters select{height:var(--ctl-h)!important;min-width:196px;
+ padding:0 34px 0 14px!important;font-weight:700}
+#simFilters{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));
+ gap:var(--ctl-gap)!important;margin-top:10px!important}
+#simFilters .fchip{width:100%;height:var(--ctl-h);min-height:var(--ctl-h);
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:0 8px!important;border-radius:var(--ctl-r)!important;
+ font-size:clamp(11.5px,1.15vw,13px)!important;line-height:1.2;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Thanh tìm/lọc + menu dưới treo trên điện thoại */
+.ph-search{align-items:center!important;gap:6px!important;padding:5px!important}
+.ph-search input,.ph-search button{height:42px!important;min-height:42px;
+ border-radius:var(--ctl-r)!important}
+.ph-search button:not(.ph-cart){display:inline-flex;align-items:center;justify-content:center;padding:0 22px!important}
+.ph-search .ph-cart{width:48px;height:42px!important;min-height:42px;padding:0!important;
+ border-radius:var(--ctl-r)!important;display:grid;place-items:center;flex:0 0 auto}
+.ph-search .ph-cart{background:var(--pale2)!important;color:var(--blue)!important;border:1.5px solid var(--sky)}
+.ph-search .ph-cart svg{width:23px;height:23px;display:block}
+.ph-filters{display:flex!important;gap:6px!important}
+.ph-filters button{flex:1 1 0!important;min-width:0;height:40px;min-height:40px!important;
+ display:inline-flex;align-items:center;justify-content:center;padding:0 4px!important;
+ border-radius:var(--ctl-r)!important;font-size:clamp(11.5px,3.4vw,13px)!important;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-bottomnav{gap:6px!important}
+.ph-bottomnav button{height:44px;min-height:44px!important;
+ display:inline-flex;align-items:center;justify-content:center;padding:0 4px!important;
+ border-radius:var(--ctl-r)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Nút trên thẻ / combo / chọn gói: cùng một chiều cao, cặp nút chia đều */
+.sim .detailbtn,.sim .buy,.wifi .row button,.wifi .row a,.pick{
+ height:var(--ctl-h);min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;
+ display:inline-flex!important;align-items:center;justify-content:center;
+ white-space:nowrap;line-height:1.2}
+.sim .detailbtn,.sim .buy{min-width:min(152px,100%);padding:0 20px!important}
+.wifi .row{display:flex!important;flex-wrap:nowrap!important;gap:var(--ctl-gap)!important;width:100%}
+.wifi .row button,.wifi .row a{flex:1 1 0!important;min-width:0;padding:0 8px!important;
+ overflow:hidden;text-overflow:ellipsis}
+.pick{min-width:min(168px,100%);padding:0 20px!important}
+.qty{align-items:stretch;border-radius:var(--ctl-r)!important;overflow:hidden}
+.qty button{width:38px;height:38px;min-height:38px}
+.qty span{display:inline-flex;align-items:center;justify-content:center;min-width:38px}
+.opts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));
+ gap:var(--ctl-gap)!important}
+.opt{height:46px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;padding:0 14px!important;border-radius:var(--ctl-r)!important;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#comboGroups .grp-h{min-height:56px;align-items:center!important}
+.acc-h{min-height:64px;align-items:center!important}
+.faq button{min-height:50px;align-items:center!important}
+.morewrap .btn,.sum .btn,.sheet-f .btn{min-height:44px;border-radius:var(--ctl-r)!important}
+.guide-groups button,.guide-grid button{border-radius:var(--ctl-r)!important;
+ display:flex;align-items:center;justify-content:center}
+.guide-groups button{height:42px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-chips{display:flex!important;flex-wrap:wrap;gap:6px!important}
+.nh-chips .nh-chip{flex:1 1 29%;min-width:0;height:38px;min-height:38px;
+ display:inline-flex;align-items:center;justify-content:center;padding:0 6px!important;
+ border-radius:var(--ctl-r)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-app-menu button,.nh-app-menu a{min-height:48px;align-items:center!important;border-radius:var(--ctl-r)!important}
+.nh-app-nav button{min-height:54px}
+footer.foot-simple .foot-links a,footer.foot-simple .foot-links button,
+footer.foot-simple .foot-login{height:44px;min-height:44px;border-radius:var(--ctl-r)!important}
+
+/* ===== QUẢN LÝ NỘI BỘ ===== */
+.internal-bar-top{background:rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.internal-bar-in{align-items:center!important;gap:10px!important}
+.internal-title>span{align-items:center!important;gap:2px!important}
+.internal-title a{display:inline-flex!important;align-items:center;justify-content:center;
+ gap:6px;height:38px;padding:0 9px!important;margin:0!important;
+ border-radius:var(--ctl-r);line-height:1;white-space:nowrap}
+.internal-title a .tic.iconset{width:25px;height:25px;margin:0!important;vertical-align:0}
+.internal-title a .tic.iconset svg{width:17px;height:17px}
+.internal-title .sep{align-self:center;line-height:1}
+.internal-top-actions{align-items:center!important;gap:6px!important;padding-bottom:0!important}
+.internal-top-btn{height:38px;min-height:38px;padding:0 14px!important;
+ border-radius:var(--ctl-r)!important;display:inline-flex;align-items:center;justify-content:center;
+ line-height:1;white-space:nowrap}
+.internal-tabs,.dash-nav{display:flex!important;flex-wrap:wrap;gap:var(--ctl-gap)!important}
+.internal-tabs a,.dash-nav a{flex:1 1 150px;min-width:0;height:44px;min-height:44px;
+ display:inline-flex;align-items:center;justify-content:center;padding:0 10px!important;
+ border-radius:var(--ctl-r)!important;text-align:center;line-height:1.2;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-head{align-items:center!important;gap:10px 16px!important}
+.dash-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:var(--ctl-gap)!important;flex:1 1 520px;max-width:680px;margin-left:auto}
+.internal-view .dash-actions .btn.sm{width:100%!important;height:var(--ctl-h);min-height:var(--ctl-h);
+ display:inline-flex;align-items:center;justify-content:center;padding:0 10px!important;
+ border-radius:var(--ctl-r)!important;font-size:clamp(11.5px,1.1vw,13px)!important;
+ line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.internal-view .btnrow{display:flex!important;flex-wrap:wrap;gap:var(--ctl-gap)!important;
+ align-items:stretch}
+.internal-view .dropzone .btnrow{display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(178px,100%),1fr))}
+.internal-view .btnrow .btn,.internal-view .dropzone .btn{
+ height:var(--ctl-h);min-height:var(--ctl-h);display:inline-flex;align-items:center;
+ justify-content:center;padding:0 16px!important;border-radius:var(--ctl-r)!important;
+ font-size:clamp(12px,1.15vw,13.5px)!important;line-height:1.2;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.internal-view form .btnrow .btn{flex:1 1 160px;max-width:280px;height:46px;min-height:46px}
+.internal-view .mini,.internal-view .req-btn,.internal-view .presets button,
+.internal-view .xnt-filter{min-height:var(--ctl-h-sm);border-radius:var(--ctl-r)!important;
+ display:inline-flex;align-items:center;justify-content:center;line-height:1.2;white-space:nowrap}
+.internal-view .mgmt-row{align-items:center!important;gap:10px!important}
+.internal-view .mgmt-row .mini{flex:0 0 auto;min-width:82px;padding:0 14px!important}
+.req-actions{display:flex;gap:6px;align-items:center}
+.req-actions .req-btn{min-width:118px;padding:0 14px!important}
+.presets{display:flex!important;flex-wrap:wrap;align-items:center;gap:var(--ctl-gap)!important}
+.presets button{flex:1 1 96px;max-width:170px;padding:0 12px!important}
+.xnt-filters{display:flex!important;gap:6px!important;align-items:center}
+.xnt-filter{flex:1 1 0;min-width:0;width:auto!important;padding:0 8px!important}
+.xnt-act .mini{min-width:76px;padding:0 12px!important}
+.xnt-act .mini+.mini{margin-left:6px}
+.own-pager,.dash-pager{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;gap:10px!important}
+.own-pager button,.dash-pager button{height:var(--ctl-h);min-height:var(--ctl-h);
+ width:100%;max-width:220px;padding:0 16px!important;border-radius:var(--ctl-r)!important;
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.2}
+.own-pager button:first-child,.dash-pager button:first-child{justify-self:end}
+.own-pager button:last-child,.dash-pager button:last-child{justify-self:start}
+.own-pager span,.dash-pager span{text-align:center;white-space:nowrap;line-height:1.3}
+.chart-days{align-items:center!important;gap:8px 12px!important}
+.chart-days .cd-group{display:inline-flex;align-items:center;gap:7px}
+.chart-days input{height:var(--ctl-h)!important;min-height:var(--ctl-h);
+ border-radius:var(--ctl-r)!important;text-align:center}
+.internal-view .field input,.internal-view .field select{
+ height:46px;min-height:46px;border-radius:var(--ctl-r)!important}
+.internal-view .field textarea{border-radius:var(--ctl-r)!important}
+.internal-view input[type=file]{height:auto;min-height:52px}
+.drive-auto-status{align-items:center!important;gap:10px!important}
+.drive-auto-btn{height:44px;min-height:44px;min-width:168px;padding:0 20px!important;
+ border-radius:var(--ctl-r)!important;display:inline-flex;align-items:center;justify-content:center}
+.ph-ih-grid{align-items:stretch!important}
+.ph-ih-card{height:100%}
+.ph-ih-load,.ph-ih-back{min-height:46px;border-radius:var(--ctl-r)!important;
+ display:inline-flex;align-items:center;justify-content:center}
+
+@media(max-width:1150px){
+ .internal-title a{padding:0 6px!important;gap:4px}
+ .internal-title a .tic.iconset{width:22px;height:22px}
+ .internal-top-btn{padding:0 10px!important}
+ .dash-actions{flex-basis:440px}
+}
+@media(max-width:900px){
+ .dash-actions{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%;max-width:none;margin-left:0}
+ #simFilters{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+}
+@media(max-width:760px){
+ /* Menu nội bộ điện thoại: lưới 4+3 ô đều nhau, không trượt ngang,
+    không mục nào bị cắt; hai nút trên cùng cao bằng nhau */
+ .internal-title>span{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px!important;overflow:visible!important;white-space:normal!important}
+ .internal-title a{height:38px;padding:0 3px!important;gap:0;
+  border:1.5px solid var(--line);background:#fff;color:var(--blue);
+  font-size:clamp(11px,3.2vw,12.5px);font-weight:800;overflow:hidden;text-overflow:ellipsis}
+ .internal-title a.active{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;border-color:transparent}
+ .internal-title a .tic{display:none!important}
+ .internal-title .sep{display:none!important}
+ .internal-top-btn{height:38px;padding:0 10px!important;font-size:12.5px!important}
+ .internal-tabs a,.dash-nav a{flex-basis:31%;height:44px;font-size:clamp(11px,3.3vw,12.5px)}
+ .internal-view .btnrow .btn,.internal-view .dropzone .btn{height:46px;min-height:46px}
+ .internal-view .dropzone .btnrow{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+ .internal-view .mini,.internal-view .req-btn,.internal-view .presets button,
+ .internal-view .xnt-filter{min-height:42px}
+ .internal-view .mgmt-row .mini{flex:1 1 30%;min-width:0}
+ .req-actions{flex:1 1 100%}
+ .req-actions .req-btn{flex:1 1 0;min-width:0}
+ .own-pager,.dash-pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .own-pager span,.dash-pager span{grid-column:1/-1;order:-1;white-space:normal}
+ .own-pager button,.dash-pager button{max-width:none;height:44px;min-height:44px}
+ .xnt-act .mini{display:inline-flex!important;width:100%;min-width:0;margin:0 0 5px!important}
+ .xnt-act .mini:last-child{margin-bottom:0!important}
+ .drive-auto-btn{width:100%}
+ .filter-panel .filters select{min-width:0;flex:1 1 auto}
+ .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .internal-top-btn{padding:0 8px!important;font-size:11.5px!important}
+ .internal-title a{font-size:10.5px}
+ .searchbar button{padding:0 18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ header nav a{transition:none}
+}
+</style>
 </body>
 </html>
